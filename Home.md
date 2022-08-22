@@ -6,8 +6,8 @@ Do not just copy it to you production system or expect a stern talking to from y
 
 # This wiki
 - [Me talking to you](Home.md)
-- [Architectural Decisions](Architectural-Decisions.md)
-- [Setup project](Setup.md) 
+- [Architectural Decisions](Architectural-Decisions)
+- [Setup project](Setup) 
 
 # The project
 
@@ -37,4 +37,27 @@ some configuration of the Rust / Rocket configuration.
 The interface contract are captured in the Interface contract library: `application_interfaces` these
 are used by both services.  
 ![Main flow ](docs/images/Rust_component_configuration.png)
+
+# What's in the box? 
+
+## Contents
+This project will include / using these technologies
+- Two applications in Rust using the Rocket webserver framework with a shared interface definition library and a template project.
+- Kustomize: For having one codebase for kubernetes and a set of variations per environment
+- Kubernetes: Several ways of using kubernetes in this project
+    - Build it yourselves with another [project](https://github.com/phiroict/training_k8s_cluster) with vagrant and packer
+    - Minikube
+    - Azure AKS 
+    - AWS EKS 
+    - Google GKS (TODO)
+- Using a service mesh `istio` for zero trust inner service encryption.
+- Using encryption for ingoing connections (TLS / istio certs? ) TODO
+- Tests framework created in jmeter for content and saturation tests.
+- CI: Concourse CI
+- CD: ArgoCD
+- Infrastructure provisioning by
+    - bash
+    - make
+    - CDKTF (Terraform source) - Typescript
+    - ansible 
 
