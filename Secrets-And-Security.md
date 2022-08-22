@@ -33,3 +33,16 @@ source ci/concourse/secrets/git.creds
 k create secret generic git-username -n concourse-main --from-literal=git-username=$GUSERNAME
 k create secret generic git-password -n concourse-main --from-literal=git-password=$GPASSWORD
 ```
+
+### concourse login
+```bash
+fly --target main login --concourse-url http://concourse.info:32080/
+source <(fly completion --shell bash)
+```
+
+### concourse create pipeline
+```bash
+cd ci/concourse/pipelines/apps
+cat build-microservice-gateway-dev.yaml | fly -t main set-pipeline --pipeline ms-build-gateway --config -
+```
+
