@@ -61,3 +61,9 @@ This project will include / using these technologies
     - CDKTF (Terraform source) - Typescript
     - ansible 
 
+## Make and CI/CD
+
+We initially use make to document and order the commands to create the stack, and there will be CI/CD pipelines that will eventually replace all of that.
+We keep the make file tasks for documentation. 
+
+

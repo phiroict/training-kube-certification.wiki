@@ -11,6 +11,8 @@ Some decisions were made for curiosity reasons (for instance Rust as a language)
 - The target cluster is all in one, IRL you would have an infra cluster running CI/CD and provisioning other clusters from there.
 - There are minimal differences between the cloud cluster and minikube. The ingresses in minikube do not resolve to public addresses, the cloud ones do.
 - There is no ambition to make this stack 100% automated, there are manual steps we try to automate as we go along but timeboxed out if this takes too long or is too fragile.
-- The language of the micro services is Rust, this is done for teachers interest. There would be other language that would probably speed up development time. Rust is chosen because, 
+- The language of the micro services is Rust, this is done for teacher's interest. There would be other language that would probably speed up development time. Rust is chosen because, 
 even though it takes longer to write, it is perceived as having fewer issues once it is running as the compiler and language is so strict for development. And also, it is all the rage with the cool kids! 
 - For the AWS kubernetes deployment we use a patch to fix a bug in the cdktf generation. 
+- We initially use `make` to document and order the commands to create the stack, and there will be CI/CD pipelines that will eventually replace all of that.
+  We keep the make file tasks for documentation. 
