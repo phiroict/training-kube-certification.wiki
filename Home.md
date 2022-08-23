@@ -29,9 +29,9 @@ be a github one (this one). The showcase is about:
   - Cloud
     - AWS - [EKS](https://github.com/phiroict/training-kube-certification/wiki/Kubernetes-Cluster-Provision#eks-aws)
     - Azure - [AKS](https://github.com/phiroict/training-kube-certification/wiki/Kubernetes-Cluster-Provision#aks-azure) 
-- Build the apps by installing rust and run the build make tasks
-- Deploy argocd and concourse and set up the pipelines (Examples are in the make files)
--  
+- [Build](Micro-Services) the apps by installing rust and run the build make tasks
+- Deploy [argocd](CI) and [concourse](CI) and set up the pipelines (Examples are in the make files)
+ 
 
 
 ## High level layout
