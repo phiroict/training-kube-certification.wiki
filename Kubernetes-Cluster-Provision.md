@@ -2,7 +2,8 @@
 
 ## OnPrem
 ## Roll your own on a set of VMs 
-
+This is a bit out of scope for the training. However, there is another project setting this all up. It will overlap a bit as it also
+creates an argocd instance. Checkout [here](https://github.com/phiroict/PoC_py_complete)   
 ## Minikube 
 If you are less interested in the inner workings of kubernetes, you can use minikube, a cluster you can run locally on a machine with at least 36 GiB RAM.
 In the make file there are four ways to create these minikube stacks.
