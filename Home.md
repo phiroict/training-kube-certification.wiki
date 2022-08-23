@@ -8,8 +8,31 @@ Do not just copy it to you production system or expect a stern talking to from y
 - [Me talking to you](Home.md)
 - [Architectural Decisions](Architectural-Decisions)
 - [Setup project](Setup) 
+- [Kubernetes Choice and setup](Kubernetes-Cluster-Provision)
+- [Securing the stack](Secrets-And-Security) 
 
 # The project
+The heart of the project is a kubernetes cluster, all components will run within this cluster, except the git repository, this will
+be a github one (this one). The showcase is about:
+- Several ways to create that cluster 
+- Showing that the configuration application is the same for all types of K8s cluster. 
+- Showcase how to build a microservice and deploy it. 
+- Showcase to apply zero trust amongst the microservices. 
+- Showcase how changes in the sourcecode can trigger deployments. 
+
+## Where do I start? 
+- Check the readme.md as how to setup your environment. 
+- Select where you want to deploy the kubernetes cluster to? (OnPrem of in the Cloud)
+  - OnPrem 
+    - Create a set of VMs see the [other project](https://github.com/phiroict/PoC_py_complete) describing this
+    - [Minikube](https://github.com/phiroict/training-kube-certification/wiki/Kubernetes-Cluster-Provision#minikube) - All in one cluster running on your machine, note you need a beefy machine for this (32GiB+ RAM && 8+ (v)CPUs)
+  - Cloud
+    - AWS - [EKS](https://github.com/phiroict/training-kube-certification/wiki/Kubernetes-Cluster-Provision#eks-aws)
+    - Azure - [AKS](https://github.com/phiroict/training-kube-certification/wiki/Kubernetes-Cluster-Provision#aks-azure) 
+- Build the apps by installing rust and run the build make tasks
+- Deploy argocd and concourse and set up the pipelines (Examples are in the make files)
+-  
+
 
 ## High level layout
 On the highest level the stack looks like this, we we have a system with 
