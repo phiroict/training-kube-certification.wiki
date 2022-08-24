@@ -10,7 +10,7 @@ Do not just copy it to you production system or expect a stern talking to from y
 - [Setup project](Setup) 
 - [Kubernetes Choice and setup](Kubernetes-Cluster-Provision)
 - [Securing the stack](Secrets-And-Security) 
-- [Kubernetes and Kustomize](Kubernetes-Kustomize.md) 
+- [Kubernetes and Kustomize](Kubernetes-Kustomize) 
 
 # The project
 The heart of the project is a kubernetes cluster, all components will run within this cluster, except the git repository, this will
