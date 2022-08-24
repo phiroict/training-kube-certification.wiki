@@ -32,8 +32,17 @@ be a github one (this one). The showcase is about:
     - Azure - [AKS](https://github.com/phiroict/training-kube-certification/wiki/Kubernetes-Cluster-Provision#aks-azure) 
 - [Build](Micro-Services) the apps by installing rust and run the build make tasks
 - Deploy [argocd](CI) and [concourse](CI) and set up the pipelines (Examples are in the make files)
- 
 
+
+## Order to build this 
+- Read up on the [readme](https://github.com/phiroict/training-kube-certification/blob/main/readme.md)
+- Read up in the [architecture](Architectural-Decisions) 
+- Install your [machine or VM](Setup) 
+- Decide the kubernetes stack, and start implementing this to get a [kubernetes cluster](Kubernetes-Kustomize)
+- Set up the [service mesh & Secrets](Secrets-And-Security) 
+- Build the [application and containers](Micro-Services)
+- Deploy the [CI](CI)
+- Profit! 
 
 ## High level layout
 On the highest level the stack looks like this, we we have a system with 
@@ -43,13 +52,13 @@ whatever k8s cluster
 
 ## K8s cluster flow 
 
-## Main flow
+### Main flow
 Within the cluster the high leven design is like this:
 In the whole stack these are the main components. Some details are omitted, we get to them later.
 
 ![Main flow](docs/images/High_level_kubernetes_flow.png)
 
-## Application flow
+### Application flow
 
 The applications are templated versions of Rust / Rocket instances. That means that we copy a template of a rust application 
 that have most of the settings for it being a micro-service. This will alleviate some of the verbose Rust language as most of the settings and
