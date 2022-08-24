@@ -20,6 +20,7 @@ You need to install these applications to run this stack.
 - ansible
 - bash
 - make
+- ansible
 
 Optional but useful:
 - minikube
