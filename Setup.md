@@ -38,20 +38,32 @@ Optional but useful:
 Run the following make steps:
 
 ### Initial
+#### Details dev machine provisioning
+There is make tasks to install these tools on an arch linux type machine. `make init_archlinux`. For those wanted to automate that in a more abstract way there is an ansible playbook:
+`make init_ansible` you need ansible to be installed. The make task will attempt that first.
+[Ansible](https://www.ansible.com/) is a configuration tool that makes running scripts over many machines in an abstracted way possible. 
+
+#### Install
 Run the make tasks, or the commands therein:
+#### Configuration to start
+Change in the `Makefile` the `PHIRO_AKS_PUB_KEY=$(shell cat /home/phiro/.ssh/id_rsa.pub)` to the path of you own public key
+
+#### Run
+
 
 - `init_archlinux` (Or equivalent for your OS)
 - `concourse_init`
 - Manual: Set the secrets in `ci/concourse/secrets` [see](https://github.com/phiroict/training-kube-certification/wiki/Secrets-And-Security#concourse)
     - git.creds
     - docker.creds
-- `provision_minikube`
+  - Note that the ansible playbook will have created the folder and the placeholder files. 
+- `provision_minikube` - This will build the stack, minikube, CI/CD and applications in all.  
 
 We are also implementing cloud deployments (Azure AKS, AWS EKS, and Google GKS) initially we will set up
 azure AKS as we need to sort ingress and access. This would be slightly different for the cloud providers as these can
 use load balancers to export traffic. There are several ways of access the cloud applications -> By port forwarding, (not for production) or istio gateways.
-
-We keep you posted as we go along. 
+To use these run, in stead of the `provision_minikube`, the `az_provision` for azure and `provision_cloud_aws` for AWS. Initially we would recommend to start with minikube except 
+when not having the memory requirements locally. In that case create it in the cloud. 
 
 ## Setup password files
 See concourse [passwords](https://github.com/phiroict/training-kube-certification/wiki/Secrets-And-Security#concourse)
