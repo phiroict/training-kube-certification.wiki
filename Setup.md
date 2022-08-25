@@ -31,6 +31,9 @@ Optional but useful:
 - aws-vault
 - gcloud
 
+## What are we building? 
+
+![Interaction](docs/images/Components interaction.png)
 
 # Implementation setup
 
