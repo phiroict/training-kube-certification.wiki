@@ -35,6 +35,13 @@ Optional but useful:
 
 ![Interaction](docs/images/Components-interaction.png)
 
+Don't panick if this does not mean much to you know. We get back to it. 
+- <font color=yellow>Yellow</font> are the applications we use to provision the kubernetes stack and our machines
+- <font color=purple>Purple</font> are the kubernetes stacks, light for onprem and dark for the cloud
+- <font color=lime>Green</font> is the CD solution running the deployment of the infra and the apps on the kubernetes stack
+- <font color=lightblue>Blue</font> is the CI solution creating the container images kubernetes will use in the deployment
+- <font color=grey>Grey</font> are the external tools, github and docker.io image repository.
+
 # Implementation setup
 
 ## TL;DR; express setup
@@ -50,10 +57,9 @@ There is make tasks to install these tools on an arch linux type machine. `make 
 Run the make tasks, or the commands therein:
 #### Configuration to start
 Change in the `Makefile` the `PHIRO_AKS_PUB_KEY=$(shell cat /home/phiro/.ssh/id_rsa.pub)` to the path of you own public key
+Also the containers that are build, you should replace the `phiroict` part with your own username of the docker io repo. 
 
 #### Run
-
-
 - `init_archlinux` (Or equivalent for your OS)
 - `concourse_init`
 - Manual: Set the secrets in `ci/concourse/secrets` [see](https://github.com/phiroict/training-kube-certification/wiki/Secrets-And-Security#concourse)
