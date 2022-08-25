@@ -33,7 +33,7 @@ Optional but useful:
 
 ## What are we building? 
 
-![Interaction](docs/images/Components interaction.png)
+![Interaction](docs/images/Components-interaction.png)
 
 # Implementation setup
 
