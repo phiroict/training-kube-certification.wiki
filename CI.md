@@ -31,6 +31,17 @@ cd ci/concourse/pipelines/apps
 cat build-microservice-gateway-dev.yaml | fly -t main set-pipeline --pipeline ms-build-gateway --config -
 ```
 
+## The pipeline 
+
+The concourse pipeline does a few steps.
+- It runs the  `ci/concourse/pipelines/apps/build-microservice-gateway-dev.yaml` pipeline that runs:
+- It build the gateway and datasource image from the Dockerfile at `infra/docker/Dockerfile` note that his dockerfile 
+  - is parameterized, so there is one dockerfile for all the microservices, configured by the arguments 
+    - app_name : The name of the ms
+    - path : The path in the source tree to build, it needs to point at a folder with the rust cargo file.
+- It ends with setting the version to the next one and storing it in git.
+- Then it creates a git commit with the version and pushes it so that ArgoCD can pick it up.
+
 
 # CD - ArgoCD
 
@@ -38,7 +49,8 @@ For Continues deployment we use argocd that is installed in its own namespace. I
 and the applications are in a specific state. Note that it will use kustomize to generate the resources and as such has
 no knowledge of the infra and application layout. 
 More information on the [site](https://argo-cd.readthedocs.io/en/stable/)
-
+Argocd will have a set of applications created, each for one environment. For the training, it will create the microservices in one go, 
+when there is a change in the configuration file argocd will reapply these. 
 
 ## Get the password for argocd
 

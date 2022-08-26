@@ -35,7 +35,7 @@ Optional but useful:
 
 ![Interaction](docs/images/Components-interaction.png)
 
-Don't panick if this does not mean much to you know. We get back to it. 
+Don't panic if this does not mean much to you know. We get back to it. 
 - <font color=yellow>Yellow</font> are the applications we use to provision the kubernetes stack and our machines
 - <font color=purple>Purple</font> are the kubernetes stacks, light for onprem and dark for the cloud
 - <font color=lime>Green</font> is the CD solution running the deployment of the infra and the apps on the kubernetes stack
@@ -60,12 +60,20 @@ Change in the `Makefile` the `PHIRO_AKS_PUB_KEY=$(shell cat /home/phiro/.ssh/id_
 Also the containers that are build, you should replace the `phiroict` part with your own username of the docker io repo. 
 
 #### Run
+The make tasks are listed below , run like: `make <task>`  
+
 - `init_archlinux` (Or equivalent for your OS)
 - `concourse_init`
 - Manual: Set the secrets in `ci/concourse/secrets` [see](https://github.com/phiroict/training-kube-certification/wiki/Secrets-And-Security#concourse)
     - git.creds
     - docker.creds
-  - Note that the ansible playbook will have created the folder and the placeholder files. 
+    
+  - Note that the ansible playbook will have created the folder and the placeholder files, the `concourse_init` does this as well.
+  - The secrets are in a folder that are exclused from git by the `.gitignore` file. Every file / folder starting with "secrets" will be ignored. See the line in the `.gitignore` file:
+```gitignore
+secret*
+```
+
 - `provision_minikube` - This will build the stack, minikube, CI/CD and applications in all.  
 
 We are also implementing cloud deployments (Azure AKS, AWS EKS, and Google GKS) initially we will set up
@@ -75,7 +83,7 @@ To use these run, in stead of the `provision_minikube`, the `az_provision` for a
 when not having the memory requirements locally. In that case create it in the cloud. 
 
 ## Setup password files
-See concourse [passwords](https://github.com/phiroict/training-kube-certification/wiki/Secrets-And-Security#concourse)
+See concourse wiki about [passwords](https://github.com/phiroict/training-kube-certification/wiki/Secrets-And-Security#concourse) setup. 
 
 ## Setup
 Flow of the setup is:
